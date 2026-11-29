@@ -154,7 +154,7 @@ and the entrypoint that boots it; what any deployment has to provide is:
 
 | What | Why |
 |---|---|
-| `RAILS_MASTER_KEY` | Decrypts the credentials. The app will not boot in production without it. |
+| `RAILS_MASTER_KEY` | The key to `config/credentials/production.yml.enc`, the only credentials file: development and test run with none. The app will not boot in production without it. |
 | A persistent volume at `/rails/storage` | `production.sqlite3` lives there and is the whole of the app's state. |
 | A database file in that volume before the server starts | The entrypoint refuses to boot without one rather than creating an empty one — see the [runbook](RUNBOOK.md#the-first-boot). |
 | Continuous replication of that file off the host | The volume is one disk, and every card, schedule and attempt is on it. |

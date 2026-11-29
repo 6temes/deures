@@ -36,6 +36,15 @@ class DeployWorkflowTest < ActiveSupport::TestCase
     assert_empty carried - checked, "deploy.yml carries secrets its preflight never checks"
   end
 
+  test "checks the master key opens the production credentials before deploying" do
+    steps = YAML.load(CONTENTS, aliases: true).dig("jobs", "deploy", "steps")
+    check = steps.index { it["run"].to_s.include?("config/credentials/production.yml.enc") }
+    deploy = steps.index { it["name"] == "Deploy" }
+
+    assert check, "deploy.yml never checks the master key against the production credentials"
+    assert_operator check, :<, deploy
+  end
+
   # The trigger is a workflow_run of a CI workflow that itself runs on pull_request, in a public
   # repository: without both of these the job would run a fork's own commit, in this repository's
   # context, with the deploy key and the master key loaded.

@@ -96,6 +96,15 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      # A key that does not open the production credentials builds and ships an image perfectly
+      # well, and the first sign of it is a container that dies on boot. Reading secret_key_base
+      # also refuses a missing file, which Rails would otherwise read as empty credentials.
+      - name: Check the master key opens the production credentials
+        run: >-
+          bundle exec ruby -ractive_support -ractive_support/encrypted_configuration -e
+          'abort "RAILS_MASTER_KEY does not open #{ARGV[0]}" unless ActiveSupport::EncryptedConfiguration.new(config_path: ARGV[0], key_path: "/dev/null", env_key: "RAILS_MASTER_KEY", raise_if_missing_key: true).secret_key_base'
+          config/credentials/production.yml.enc
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
