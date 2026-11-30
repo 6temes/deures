@@ -1,5 +1,34 @@
 require "test_helper"
 
+# Capybara 3.40.0 ends each Chrome session reset with `Storage.clearDataForOrigin origin: "*"`,
+# which Chrome 158 rejects as an invalid origin, so every system test errors in teardown. This
+# keeps the reset's effect (no cookie or storage reaches the next test) without the wildcard.
+# It refuses any other Capybara version, so the upgrade that might carry the fix is the one that
+# asks whether this is still needed.
+raise "Capybara #{Capybara::VERSION}: check whether ChromeResetWithoutWildcardOrigin is still needed" unless Capybara::VERSION == "3.40.0"
+
+module ChromeResetWithoutWildcardOrigin
+  def reset!
+    return unless @browser
+
+    switch_to_window window_handles.first
+    window_handles.slice(1..).each { close_window it }
+
+    timer = Capybara::Helpers.timer expire_in: 10
+    begin
+      clear_storage
+      @browser.navigate.to "about:blank"
+      wait_for_empty_page timer
+    rescue *unhandled_alert_errors
+      accept_unhandled_reset_alert
+      retry
+    end
+
+    execute_cdp "Network.clearBrowserCookies"
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend ChromeResetWithoutWildcardOrigin
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [1400, 900] do |driver_option|
     driver_option.add_argument("--disable-back-forward-cache")
