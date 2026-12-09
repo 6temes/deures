@@ -24,7 +24,7 @@ RUN apt-get update -qq && \
 # The entrypoint restores the database from its replica before the server starts. The binary is
 # taken from the same digest the replication accessory runs, so restore and replicate can never
 # be two different versions of Litestream.
-COPY --from=litestream/litestream@sha256:13ad722125cd60391a24fc762fca52edcfe5b57330f4f16e94af0ea1f8b071fe /usr/local/bin/litestream /usr/local/bin/litestream
+COPY --from=litestream/litestream@sha256:002a4907c4c9953f632908373a95ecd4f3342d76ab8cbc757e182de632aa77ae /usr/local/bin/litestream /usr/local/bin/litestream
 
 # Set production environment variables and enable jemalloc for reduced memory usage and latency.
 ENV RAILS_ENV="production" \
