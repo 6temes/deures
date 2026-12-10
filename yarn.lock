@@ -116,10 +116,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@herb-tools/analysis@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/analysis@npm:0.11.3"
+  dependencies:
+    "@herb-tools/core": "npm:0.11.3"
+    picomatch: "npm:^4.0.7"
+    tinyglobby: "npm:^0.2.15"
+  peerDependencies:
+    "@herb-tools/core": 0.11.3
+  checksum: 10c0/d7214cceb820a05c7cedc4d4f4f42e6d97e59eb5f302212d365e3f5ed5d18fd6410a94d9a685c30aec57c97c53d182e483266fdb518a6559d1a4acd9c306ba0e
+  languageName: node
+  linkType: hard
+
 "@herb-tools/client@npm:0.11.2":
   version: 0.11.2
   resolution: "@herb-tools/client@npm:0.11.2"
   checksum: 10c0/a434bd703e46c953184ef9e21bc49c35762759d04aafc8c58e3a45ab4ed7b5be22c09aa6d11fb96de2d82911d4f0e6f02390c25cef330d43f4f7784abe6db3f7
+  languageName: node
+  linkType: hard
+
+"@herb-tools/client@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/client@npm:0.11.3"
+  checksum: 10c0/832e3dba7ffca52629ed255b7754284a880ebf4a249a548344802ba978049c01e3f8e4b64c71f4386b2b4d18df1292b72b57731a58062b6b52ef07ba580091a3
   languageName: node
   linkType: hard
 
@@ -132,6 +152,18 @@ __metadata:
     tinyglobby: "npm:^0.2.16"
     yaml: "npm:^2.9.1"
   checksum: 10c0/ed1f67a732d635a7acc7deb85b8969f224623fd9235c54965759b8ef72dace9c0792e3d90d1a22abbd3ea166d99b69f0f460ab9c90668f63fd8a6769fdebeff1
+  languageName: node
+  linkType: hard
+
+"@herb-tools/config@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/config@npm:0.11.3"
+  dependencies:
+    "@herb-tools/core": "npm:0.11.3"
+    picomatch: "npm:^4.0.7"
+    tinyglobby: "npm:^0.2.16"
+    yaml: "npm:^2.9.1"
+  checksum: 10c0/f4a9ffc2c86d226179b0b3b553df3918276f3bbc748713496fe79e295ad6854779a789f5ebdcf2934eb4c512afbc643542f2758be6d57fb1d38664c2c833b168
   languageName: node
   linkType: hard
 
@@ -153,6 +185,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@herb-tools/core@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/core@npm:0.11.3"
+  dependencies:
+    "@ruby/prism": "npm:2.1.0"
+  checksum: 10c0/5b77925f2f62903409810db5a14c9320fd278a41e8b0f26b13805b035ba3c7ec496da2f600aaa6191ab855d11a3462b56e5982c24238a63d378726ed320924c1
+  languageName: node
+  linkType: hard
+
 "@herb-tools/core@npm:^0.10.3":
   version: 0.10.4
   resolution: "@herb-tools/core@npm:0.10.4"
@@ -162,21 +203,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@herb-tools/formatter@npm:0.11.2":
-  version: 0.11.2
-  resolution: "@herb-tools/formatter@npm:0.11.2"
+"@herb-tools/formatter@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/formatter@npm:0.11.3"
   dependencies:
-    "@herb-tools/config": "npm:0.11.2"
-    "@herb-tools/core": "npm:0.11.2"
-    "@herb-tools/highlighter": "npm:0.11.2"
-    "@herb-tools/node-wasm": "npm:0.11.2"
-    "@herb-tools/printer": "npm:0.11.2"
-    "@herb-tools/rewriter": "npm:0.11.2"
+    "@herb-tools/config": "npm:0.11.3"
+    "@herb-tools/core": "npm:0.11.3"
+    "@herb-tools/highlighter": "npm:0.11.3"
+    "@herb-tools/node-wasm": "npm:0.11.3"
+    "@herb-tools/printer": "npm:0.11.3"
+    "@herb-tools/rewriter": "npm:0.11.3"
     "@ruby/prism": "npm:2.1.0"
     tinyglobby: "npm:^0.2.15"
   bin:
     herb-format: bin/herb-format
-  checksum: 10c0/83f4cb43f53ec76d1cbe68088a0559b1af67b3027aeeb9c810eca86175b4f53b997e458628eb02f2fd29aec1ca34f896636bcef871564631023bb40c0dafcb70
+  checksum: 10c0/e1d2556e34f89de0ae2e0b75c0163d7b384db27039b2fd1ea6ac176c780c0320b66b1ad085fccbb8e9650ad31ce5953a8aefe38dd7611992df7cc6dd7c78758c
   languageName: node
   linkType: hard
 
@@ -193,46 +234,59 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@herb-tools/language-server@npm:^0.11.2":
-  version: 0.11.2
-  resolution: "@herb-tools/language-server@npm:0.11.2"
+"@herb-tools/highlighter@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/highlighter@npm:0.11.3"
   dependencies:
-    "@herb-tools/analysis": "npm:0.11.2"
-    "@herb-tools/config": "npm:0.11.2"
-    "@herb-tools/core": "npm:0.11.2"
-    "@herb-tools/formatter": "npm:0.11.2"
-    "@herb-tools/language-service": "npm:0.11.2"
-    "@herb-tools/linter": "npm:0.11.2"
-    "@herb-tools/node-wasm": "npm:0.11.2"
-    "@herb-tools/printer": "npm:0.11.2"
-    "@herb-tools/rewriter": "npm:0.11.2"
-    vscode-html-languageservice: "npm:^5.1.0"
-    vscode-languageserver: "npm:^10.1.2"
-    vscode-languageserver-textdocument: "npm:^1.0.15"
+    "@herb-tools/core": "npm:0.11.3"
+    "@herb-tools/node-wasm": "npm:0.11.3"
+    ansi_up: "npm:^6.0.6"
   bin:
-    herb-language-server: bin/herb-language-server
-  checksum: 10c0/885d12b50186e5e81589fdea28fa01aa761ee4a58e9bb72a89857ddfb46d7abddf12f1397e6ba10332ca198da0c80814889cabd03e503e2267811835191fe8f8
+    herb-highlight: bin/herb-highlight
+  checksum: 10c0/706de8c9e5e4ab3e3c98f802870b76cbfb982d1eca6b7ea5a4d399a51d15e593be5e6e2d831027d57c45184737f6bd6cbbc70bf7688432374cb4f0802d05b6fc
   languageName: node
   linkType: hard
 
-"@herb-tools/language-service@npm:0.11.2":
-  version: 0.11.2
-  resolution: "@herb-tools/language-service@npm:0.11.2"
+"@herb-tools/language-server@npm:^0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/language-server@npm:0.11.3"
   dependencies:
-    "@herb-tools/analysis": "npm:0.11.2"
-    "@herb-tools/client": "npm:0.11.2"
-    "@herb-tools/config": "npm:0.11.2"
-    "@herb-tools/core": "npm:0.11.2"
-    "@herb-tools/printer": "npm:0.11.2"
-    "@herb-tools/rewriter": "npm:0.11.2"
+    "@herb-tools/analysis": "npm:0.11.3"
+    "@herb-tools/config": "npm:0.11.3"
+    "@herb-tools/core": "npm:0.11.3"
+    "@herb-tools/formatter": "npm:0.11.3"
+    "@herb-tools/language-service": "npm:0.11.3"
+    "@herb-tools/linter": "npm:0.11.3"
+    "@herb-tools/node-wasm": "npm:0.11.3"
+    "@herb-tools/printer": "npm:0.11.3"
+    "@herb-tools/rewriter": "npm:0.11.3"
+    vscode-html-languageservice: "npm:^5.1.0"
+    vscode-languageserver: "npm:^11.0.0"
+    vscode-languageserver-textdocument: "npm:^1.0.15"
+  bin:
+    herb-language-server: bin/herb-language-server
+  checksum: 10c0/89128bafec61f61219bf38db200a74bb832fd6e25ac8ec607ac4331d755b09b9a365d1ccb266f5f32ed76783c5edbb78177af1589bf2a2683a124a6dabe74010
+  languageName: node
+  linkType: hard
+
+"@herb-tools/language-service@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/language-service@npm:0.11.3"
+  dependencies:
+    "@herb-tools/analysis": "npm:0.11.3"
+    "@herb-tools/client": "npm:0.11.3"
+    "@herb-tools/config": "npm:0.11.3"
+    "@herb-tools/core": "npm:0.11.3"
+    "@herb-tools/printer": "npm:0.11.3"
+    "@herb-tools/rewriter": "npm:0.11.3"
     vscode-html-languageservice: "npm:^5.1.0"
     vscode-languageserver-textdocument: "npm:^1.0.15"
-    vscode-languageserver-types: "npm:^3.18.3"
+    vscode-languageserver-types: "npm:^3.18.6"
   peerDependencies:
-    "@herb-tools/core": 0.11.2
+    "@herb-tools/core": 0.11.3
     vscode-html-languageservice: ^5.1.0
     vscode-languageserver-textdocument: ^1.0.15
-  checksum: 10c0/d7d391165600cebc75a724e5515c126cd2da01fc3daa013138af3a588483c545754fab55d385fdf5c74fe2d411c5c5d85f20bd84970078a0af0cbadafc573839
+  checksum: 10c0/a0ad13e9f924758e26e6e8055a19d676736db5ac9b3264f100116e1f50051b9aa280e970a4d49afbd2ddacd5e25e942e52ceab120564610eb809fc9c19849267
   languageName: node
   linkType: hard
 
@@ -247,7 +301,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@herb-tools/linter@npm:0.11.2, @herb-tools/linter@npm:^0.11.0":
+"@herb-tools/linter@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/linter@npm:0.11.3"
+  dependencies:
+    "@herb-tools/analysis": "npm:0.11.3"
+    "@herb-tools/client": "npm:0.11.3"
+    "@herb-tools/config": "npm:0.11.3"
+    "@herb-tools/core": "npm:0.11.3"
+    "@herb-tools/highlighter": "npm:0.11.3"
+    "@herb-tools/node-wasm": "npm:0.11.3"
+    "@herb-tools/printer": "npm:0.11.3"
+    "@herb-tools/rewriter": "npm:0.11.3"
+    "@ruby/prism": "npm:2.1.0"
+    picomatch: "npm:^4.0.7"
+    postcss: "npm:^8.5.29"
+    postcss-selector-parser: "npm:^7.2.1"
+    tinyglobby: "npm:^0.2.15"
+  bin:
+    herb-lint: bin/herb-lint
+  checksum: 10c0/9341095d00af91a2d7a5deb5dbe949c189e1d49506496b7f1973612d032947b782587c7e48de6d978c54e49ef5537f186287083db92a8ab0815be5a4a92eb1d6
+  languageName: node
+  linkType: hard
+
+"@herb-tools/linter@npm:^0.11.0":
   version: 0.11.2
   resolution: "@herb-tools/linter@npm:0.11.2"
   dependencies:
@@ -290,6 +367,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@herb-tools/node-wasm@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/node-wasm@npm:0.11.3"
+  dependencies:
+    "@herb-tools/core": "npm:0.11.3"
+    "@ruby/prism": "npm:2.1.0"
+  checksum: 10c0/e32dfa050132238c0766b0c1845d96d377f17cfcf65739519ebff6dd64dc57900c6fe0606cd63dcae7aecd39de97de74e76e3f488fc78e23f9bfa23d5cd48d44
+  languageName: node
+  linkType: hard
+
 "@herb-tools/printer@npm:0.11.2":
   version: 0.11.2
   resolution: "@herb-tools/printer@npm:0.11.2"
@@ -304,6 +391,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@herb-tools/printer@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/printer@npm:0.11.3"
+  dependencies:
+    "@herb-tools/config": "npm:0.11.3"
+    "@herb-tools/core": "npm:0.11.3"
+    "@herb-tools/node-wasm": "npm:0.11.3"
+    tinyglobby: "npm:^0.2.15"
+  bin:
+    herb-print: bin/herb-print
+  checksum: 10c0/293ae7abd59ed3ca5bd37c5f8a3ba4749082146779d57e1ee0cb6d247302fd8e907795fe16346ce139b41ddcce56770b1e6aaeb490e0b6a7f23181df9d134b7d
+  languageName: node
+  linkType: hard
+
 "@herb-tools/rewriter@npm:0.11.2":
   version: 0.11.2
   resolution: "@herb-tools/rewriter@npm:0.11.2"
@@ -314,6 +415,19 @@ __metadata:
     "@ruby/prism": "npm:2.1.0"
     tinyglobby: "npm:^0.2.15"
   checksum: 10c0/433f28d73e624601b1f8c1b563ac3b2a38556f56118c076f641d44da0294f66508e6a60e63a753e7519fff6ed85b06a27c84cb0fc034c24a8b9b8f92d82401b0
+  languageName: node
+  linkType: hard
+
+"@herb-tools/rewriter@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/rewriter@npm:0.11.3"
+  dependencies:
+    "@herb-tools/core": "npm:0.11.3"
+    "@herb-tools/printer": "npm:0.11.3"
+    "@herb-tools/tailwind-class-sorter": "npm:0.11.3"
+    "@ruby/prism": "npm:2.1.0"
+    tinyglobby: "npm:^0.2.15"
+  checksum: 10c0/17162d312f3fd2e47b2229769817d8edd6159c3582e34849f021fa44dfa39b5a286ae580453e2af2825360badee077fe547143927976dc09a6c0b764ea6234f8
   languageName: node
   linkType: hard
 
@@ -332,6 +446,24 @@ __metadata:
     tailwindcss:
       optional: true
   checksum: 10c0/b799281ca17c384b62a6db471b48f3e80668571202f98c821103c53b5689a68c68607ba23fa96a4fd04e16005b65ac39638f62ff7d567f93f328534b0c7ebc51
+  languageName: node
+  linkType: hard
+
+"@herb-tools/tailwind-class-sorter@npm:0.11.3":
+  version: 0.11.3
+  resolution: "@herb-tools/tailwind-class-sorter@npm:0.11.3"
+  dependencies:
+    clear-module: "npm:^4.1.3"
+    escalade: "npm:^3.2.0"
+    jiti: "npm:^2.7.0"
+    postcss: "npm:^8.5.29"
+    postcss-import: "npm:^17.0.1"
+  peerDependencies:
+    tailwindcss: ^3.0 || ^4.0
+  peerDependenciesMeta:
+    tailwindcss:
+      optional: true
+  checksum: 10c0/50c91574de703e0db3d2572fe74f5afa8dc99fd885a9db5ae4c5450685d24cf17b6da1c1f072df34fec855f6261907f7869be51a97f514955881b35c072df8ac
   languageName: node
   linkType: hard
 
@@ -1191,6 +1323,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"postcss-selector-parser@npm:^7.2.1":
+  version: 7.2.1
+  resolution: "postcss-selector-parser@npm:7.2.1"
+  dependencies:
+    util-deprecate: "npm:^1.0.2"
+  checksum: 10c0/bb82454497a6d2c8ec302cb53fbdc5c4ca36b8874c5c1b61acc6f9a0d6699135b7de6b1852d8d57c0d3404500e14fa9995595cd5d73b3fcdf48d717c2264784c
+  languageName: node
+  linkType: hard
+
 "postcss-value-parser@npm:^4.0.0":
   version: 4.2.0
   resolution: "postcss-value-parser@npm:4.2.0"
@@ -1288,7 +1429,7 @@ __metadata:
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
-    "@herb-tools/language-server": "npm:^0.11.2"
+    "@herb-tools/language-server": "npm:^0.11.3"
     "@herb-tools/linter": "npm:^0.11.0"
     eslint: "npm:^10.16.0"
     globals: "npm:^17.14.0"
@@ -1447,17 +1588,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"vscode-jsonrpc@npm:10.0.2":
+  version: 10.0.2
+  resolution: "vscode-jsonrpc@npm:10.0.2"
+  checksum: 10c0/de7dd49c8915ff99171eace13ded720189504e4a9aecbf5a085d0752db7feb7c342aa1a002e18222fda2122c39d02c79c09dc6c7f37c5d0c9ef3d3284790aac6
+  languageName: node
+  linkType: hard
+
 "vscode-jsonrpc@npm:8.2.0":
   version: 8.2.0
   resolution: "vscode-jsonrpc@npm:8.2.0"
   checksum: 10c0/0789c227057a844f5ead55c84679206227a639b9fb76e881185053abc4e9848aa487245966cc2393fcb342c4541241b015a1a2559fddd20ac1e68945c95344e6
-  languageName: node
-  linkType: hard
-
-"vscode-jsonrpc@npm:9.0.3":
-  version: 9.0.3
-  resolution: "vscode-jsonrpc@npm:9.0.3"
-  checksum: 10c0/b6fa49fb33fc781c9b05b4e09a1aa0bc641f5791d6644ee0a0eb2e366d0cf05afbfdf4b6f6010faf0a3b7f185a703963adae110c66ef54c30032ab3e2f0759b2
   languageName: node
   linkType: hard
 
@@ -1471,13 +1612,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vscode-languageserver-protocol@npm:3.18.4":
-  version: 3.18.4
-  resolution: "vscode-languageserver-protocol@npm:3.18.4"
+"vscode-languageserver-protocol@npm:3.18.7":
+  version: 3.18.7
+  resolution: "vscode-languageserver-protocol@npm:3.18.7"
   dependencies:
-    vscode-jsonrpc: "npm:9.0.3"
-    vscode-languageserver-types: "npm:3.18.4"
-  checksum: 10c0/6323fba7c6cdbcf4aca6cf63f0a9c4c1b171e1dc4390c10971fbc0ef8bd3015c847edeb2bf9896c6acf78431c62e94e7ef127376da80902f7a747aa381e81b5b
+    vscode-jsonrpc: "npm:10.0.2"
+    vscode-languageserver-types: "npm:3.18.6"
+  checksum: 10c0/49d857e7a10700a7a8fc5f44db16a19d8701f825db49832b750fab4b202603b9e9b2366b5345a5112541d1c88288cd04cad294a42ef36ed553c0c2c5b08f211a
   languageName: node
   linkType: hard
 
@@ -1495,10 +1636,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vscode-languageserver-types@npm:3.18.4, vscode-languageserver-types@npm:^3.18.3":
-  version: 3.18.4
-  resolution: "vscode-languageserver-types@npm:3.18.4"
-  checksum: 10c0/95a58eba94900bd9e685b44b840497c40709a8f643a4fa0945daa40affa45246ee843d786aa5ce9d64fe573cec1ef9530d3519ae01e8b4aa0ff2c83ba7608ccc
+"vscode-languageserver-types@npm:3.18.6, vscode-languageserver-types@npm:^3.18.6":
+  version: 3.18.6
+  resolution: "vscode-languageserver-types@npm:3.18.6"
+  checksum: 10c0/854854dc0bdeaedb640a18ec8d022058f5b70108c6a6a109c8295632c7bbd31d411f758c49141480d7bd8427e05ab25b0d194f00597d1fac55932d38ed605721
   languageName: node
   linkType: hard
 
@@ -1509,14 +1650,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vscode-languageserver@npm:^10.1.2":
-  version: 10.1.2
-  resolution: "vscode-languageserver@npm:10.1.2"
+"vscode-languageserver@npm:^11.0.0":
+  version: 11.0.2
+  resolution: "vscode-languageserver@npm:11.0.2"
   dependencies:
-    vscode-languageserver-protocol: "npm:3.18.4"
+    vscode-languageserver-protocol: "npm:3.18.7"
   bin:
     installServerIntoExtension: bin/installServerIntoExtension
-  checksum: 10c0/8c8f355de5e614f3c0cb85cc0fd1fdca7434fd1dfe46794c35139dc8b60c20e32992ce8cbdca0ee1db23745c0deb2fe3d44bf141197d5e403b19b5554686dde0
+  checksum: 10c0/cad4b33b31c3bba50c0ba1697c49f6bb925a81097175cd62bb14d6288da6440411d9f87d74363157191b5d7c97f3c3481b360b8ae362ca1e304a2207f9c507a3
   languageName: node
   linkType: hard
 
