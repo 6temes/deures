@@ -10,7 +10,7 @@
     "@herb-tools/linter": "^0.11.0",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "stimulus-language-server": "^1.1.2"
   },
   "resolutions": {
