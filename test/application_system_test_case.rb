@@ -100,14 +100,18 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
     result
   end
 
+  # A page without the importmap (the Rails health check at /up) never loads Turbo or Stimulus, so
+  # it is ready once loaded.
   def page_ready?
     page.evaluate_script(<<~JS)
-      document.readyState === 'complete' &&
-      window.Turbo?.session?.started === true &&
-      typeof window.Stimulus !== 'undefined' &&
-      [...document.querySelectorAll('[data-controller]')].every(el =>
-        el.dataset.controller.split(' ').every(id =>
-          window.Stimulus.getControllerForElementAndIdentifier(el, id)
+      document.readyState === 'complete' && (
+        !document.querySelector('script[type="importmap"]') ||
+        window.Turbo?.session?.started === true &&
+        typeof window.Stimulus !== 'undefined' &&
+        [...document.querySelectorAll('[data-controller]')].every(el =>
+          el.dataset.controller.split(' ').every(id =>
+            window.Stimulus.getControllerForElementAndIdentifier(el, id)
+          )
         )
       )
     JS
