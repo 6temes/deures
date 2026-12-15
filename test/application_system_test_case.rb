@@ -81,13 +81,23 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   # Waiting on the global alone let a click reach a page Turbo was not yet
   # intercepting, so a button_to submitted natively and its turbo_confirm dialog
   # never opened.
+  #
+  # A page still not ready after 15s is left to the test's assertions to report.
   def wait_for_page_ready
-    Timeout.timeout(15) do
-      sleep 0.05 until page_ready?
+    poll_until(15) { page_ready? }
+  end
+
+  # Returns the block's first truthy result, or false once the time is up. The deadline is
+  # checked between browser calls, never during one: Timeout.timeout raises into whatever call
+  # is in flight, and an interrupted call leaves the driver's connection answering every later
+  # command with the previous command's response.
+  def poll_until(seconds)
+    timer = Capybara::Helpers.timer(expire_in: seconds)
+    until (result = yield)
+      return false if timer.expired?
+      sleep 0.05
     end
-  rescue Timeout::Error
-    # Genuinely stuck (>15s) — proceed and let assertions surface the real failure.
-    nil
+    result
   end
 
   def page_ready?

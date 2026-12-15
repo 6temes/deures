@@ -682,12 +682,10 @@ class StudyTest < ApplicationSystemTestCase
   end
 
   def submissions(expected = 0)
-    Timeout.timeout(Capybara.default_max_wait_time) do
-      sleep 0.05 until page.evaluate_script("window.submissions.length") >= expected
-    end
-    page.evaluate_script("window.submissions")
-  rescue Timeout::Error
-    flunk "expected #{expected} submission(s), got #{page.evaluate_script("window.submissions").inspect}"
+    reached = poll_until(Capybara.default_max_wait_time) { page.evaluate_script("window.submissions.length") >= expected }
+    submissions = page.evaluate_script("window.submissions")
+    flunk "expected #{expected} submission(s), got #{submissions.inspect}" unless reached
+    submissions
   end
 
   # The window is larger than the page inside it, so the iPad's dimensions are given to the
