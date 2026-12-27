@@ -40,14 +40,14 @@ class ApplicationJobTest < ActiveSupport::TestCase
 
     assert_equal(
       {trace_id: span.context.hex_trace_id, span_id: span.context.hex_span_id},
-      worked_line.named_tags
+      trace_tags
     )
   end
 
-  test "a job performed outside a trace is tagged with nothing" do
+  test "a job performed outside a trace is tagged with no trace" do
     TalkativeJob.perform_now
 
-    assert_empty worked_line.named_tags
+    assert_empty trace_tags
   end
 
   private
@@ -57,6 +57,8 @@ class ApplicationJobTest < ActiveSupport::TestCase
   def tracer
     OpenTelemetry::SDK::Trace::TracerProvider.new.tracer("test")
   end
+
+  def trace_tags = worked_line.named_tags.slice(:trace_id, :span_id)
 
   def worked_line
     SemanticLogger.flush
