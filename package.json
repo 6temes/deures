@@ -9,7 +9,7 @@
     "@herb-tools/language-server": "^0.11.3",
     "@herb-tools/linter": "^0.11.3",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "stimulus-language-server": "^1.1.2"
   },
