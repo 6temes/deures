@@ -8,7 +8,7 @@
 
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
 <a href=".github/workflows/ci.yml"><img alt="CI" src="https://github.com/6temes/deures/actions/workflows/ci.yml/badge.svg"></a>
-<a href=".ruby-version"><img alt="Ruby" src="https://img.shields.io/badge/ruby-4.0-CC342D"></a>
+<a href=".ruby-version"><img alt="Ruby" src="https://img.shields.io/badge/ruby-4.1-CC342D"></a>
 <img alt="Rails" src="https://img.shields.io/badge/rails-8.1-D30001">
 <img alt="SQLite" src="https://img.shields.io/badge/sqlite-one%20file-003B57">
 
