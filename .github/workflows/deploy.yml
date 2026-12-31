@@ -101,8 +101,9 @@ jobs:
       # also refuses a missing file, which Rails would otherwise read as empty credentials.
       - name: Check the master key opens the production credentials
         run: >-
-          bundle exec ruby -ractive_support -ractive_support/encrypted_configuration -e
-          'abort "RAILS_MASTER_KEY does not open #{ARGV[0]}" unless ActiveSupport::EncryptedConfiguration.new(config_path: ARGV[0], key_path: "/dev/null", env_key: "RAILS_MASTER_KEY", raise_if_missing_key: true).secret_key_base'
+          bundle exec ruby -e
+          'require "active_support"; require "active_support/encrypted_configuration";
+          abort "RAILS_MASTER_KEY does not open #{ARGV[0]}" unless ActiveSupport::EncryptedConfiguration.new(config_path: ARGV[0], key_path: "/dev/null", env_key: "RAILS_MASTER_KEY", raise_if_missing_key: true).secret_key_base'
           config/credentials/production.yml.enc
 
       - name: Set up Docker Buildx
